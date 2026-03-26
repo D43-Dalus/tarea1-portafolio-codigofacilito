@@ -1,0 +1,483 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Adán Contreras · DevOps Portfolio</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0a0a0f;
+      color: #eef2ff;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* gradiente de fondo sutil */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 10% 20%, rgba(124, 58, 237, 0.08), transparent 70%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      transform: translateY(30px);
+            transition: all 0.8s ease-out;
+    }
+
+     nav a {
+      color: #cbd5e6;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+
+    /* Tipografía y acentos */
+    h1, h2, h3 {
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      display: inline-block;
+      border-bottom: 3px solid #7C3AED;
+      padding-bottom: 0.5rem;
+    }
+
+    .accent-text {
+      color: #7C3AED;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #7C3AED;
+      color: #7C3AED;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      font-size: 0.9rem;
+    }
+
+    .btn-outline:hover {
+      background: #7C3AED;
+      color: white;
+      box-shadow: 0 8px 20px rgba(124, 58, 237, 0.3);
+      transform: translateY(-2px);
+    }
+
+    /* Navegación */
+    nav {
+      padding: 1.5rem 0 1rem 0;
+      display: flex;
+      justify-content: flex-end;
+      gap: 2rem;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(124, 58, 237, 0.3);
+      margin-bottom: 2rem;
+    }
+
+    nav a {
+      color: #cbd5e6;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+
+    nav a:hover {
+      color: #7C3AED;
+    }
+
+    /* Header */
+    .hero {
+      margin: 2rem 0 3rem 0;
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffffff 0%, #c084fc 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero .tagline {
+      font-size: 1.3rem;
+      color: #a5b4fc;
+      border-left: 4px solid #7C3AED;
+      padding-left: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    /* Sobre mí */
+    .about-card {
+      background: rgba(18, 18, 30, 0.7);
+      backdrop-filter: blur(2px);
+      border-radius: 32px;
+      padding: 2rem;
+      margin: 2rem 0;
+      border: 1px solid rgba(124, 58, 237, 0.25);
+      transition: transform 0.2s;
+    }
+
+    .about-card p {
+      font-size: 1.1rem;
+      color: #e0e7ff;
+      margin-bottom: 1rem;
+    }
+
+    .highlight {
+      color: #c084fc;
+      font-weight: 500;
+    }
+
+    /* Skills chips */
+    .skills-wrapper {
+      margin: 2rem 0 2.5rem 0;
+    }
+
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .skill-chip {
+      background: #18181f;
+      border: 1px solid #7C3AED;
+      color: #d9d9ff;
+      padding: 0.7rem 1.5rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.2s;
+      backdrop-filter: blur(4px);
+    }
+
+    .skill-chip:hover {
+      background: #7C3AED;
+      color: white;
+      transform: scale(1.02);
+      box-shadow: 0 6px 14px rgba(124, 58, 237, 0.3);
+    }
+
+    /* Proyectos */
+    .projects-section {
+      margin: 3rem 0 3rem 0;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+
+    .project-card {
+      background: #111118;
+      border-radius: 28px;
+      padding: 1.6rem;
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      border: 1px solid rgba(124, 58, 237, 0.3);
+      backdrop-filter: blur(2px);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: #7C3AED;
+      box-shadow: 0 20px 30px -12px rgba(124, 58, 237, 0.25);
+      background: #12121c;
+    }
+
+    .project-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .project-card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 0.75rem;
+      color: #f0f3ff;
+    }
+
+    .project-card p {
+      color: #b9c3e0;
+      margin-bottom: 1.5rem;
+      flex: 1;
+    }
+
+    .project-footer {
+      display: flex;
+      justify-content: flex-start;
+      margin-top: auto;
+    }
+
+    /* footer */
+    footer {
+      margin-top: 4rem;
+      padding: 2rem 0 2.5rem;
+      border-top: 1px solid rgba(124, 58, 237, 0.4);
+      text-align: center;
+      font-size: 0.95rem;
+      color: #9ca3cf;
+    }
+
+    footer a {
+      color: #7C3AED;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+      color: #a78bfa;
+    }
+
+    /* responsive */
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 1.2rem;
+      }
+      .hero h1 {
+        font-size: 2.4rem;
+      }
+      .hero .tagline {
+        font-size: 1.1rem;
+      }
+      h2 {
+        font-size: 1.8rem;
+      }
+      .about-card {
+        padding: 1.5rem;
+      }
+      .project-card h3 {
+        font-size: 1.4rem;
+      }
+      nav {
+        justify-content: center;
+        gap: 1.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .skills-grid {
+        gap: 0.75rem;
+      }
+      .skill-chip {
+        padding: 0.5rem 1.2rem;
+        font-size: 0.85rem;
+      }
+      .btn-outline {
+        padding: 0.4rem 1rem;
+        font-size: 0.8rem;
+      }
+    }
+
+    /* Animación sutil */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .about-card, .skills-wrapper, .projects-section {
+      animation: fadeUp 0.6s ease-out forwards;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- navegación simple -->
+    <nav>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#skills">Skills</a>
+      <a href="#proyectos">Proyectos</a>
+    </nav>
+
+    <!-- Header principal -->
+    <div class="hero">
+      <h1>Adán Contreras</h1>
+      <div class="tagline">
+        🚀 <span class="accent-text">Aprendiendo DevOps</span> · Automatización · Nube · Cultura de integración continua
+      </div>
+    </div>
+
+    <!-- Sección Sobre mí -->
+    <section id="sobre-mi">
+      <h2>Sobre mí</h2>
+      <div class="about-card">
+        <p>
+          👋 <span class="highlight">Estudiante apasionado</span> por la infraestructura como código y las metodologías ágiles. 
+          Actualmente soy <strong class="accent-text">Capitán de AWS Cloud Club</strong>, liderando comunidades técnicas y profundizando en servicios cloud.
+        </p>
+        <p>
+          🧠 Enfoque sólido en <strong>Full-Stack y DevOps</strong>, combinando desarrollo con automatización de despliegues. 
+          Arranco este bootcamp porque quiero dedicarme profesionalmente a <strong class="accent-text">DevOps</strong> y conseguir mi 
+          <strong>primer trabajo remoto</strong> en un entorno internacional, aportando valor con pipelines eficientes y cultura de colaboración.
+        </p>
+        <p>
+          🌱 <em>"Automatizar, escalar y mejorar la experiencia del desarrollador"</em> es mi lema. Estoy en constante aprendizaje de herramientas modernas de la nube y orquestación.
+        </p>
+      </div>
+    </section>
+
+    <!-- Skills que voy a aprender -->
+    <section id="skills">
+      <h2>⚙️ Skills que voy a aprender</h2>
+      <div class="skills-wrapper">
+        <div class="skills-grid">
+          <span class="skill-chip">🐧 Linux</span>
+          <span class="skill-chip">🐳 Docker</span>
+          <span class="skill-chip">⚡ CI/CD</span>
+          <span class="skill-chip">☸️ K8s</span>
+          <span class="skill-chip">🏗️ Terraform</span>
+        </div>
+        <p style="margin-top: 1.2rem; color: #b4c0e8; font-size: 0.9rem;">
+          * Hoja de ruta: contenedores, orquestación, pipelines automatizados e infraestructura declarativa.
+        </p>
+      </div>
+    </section>
+
+    <!-- Proyectos: 3 cards con placeholders y estilo card -->
+    <section id="proyectos">
+      <h2>📁 Proyectos (Placeholders)</h2>
+      <div class="projects-grid" id="projects-grid">
+        <!-- Card Proyecto 1 -->
+        <div class="project-card" data-project="1">
+          <div class="project-icon">🧩</div>
+          <h3>Pipeline CI/CD en la nube</h3>
+          <p>Integración continua con GitHub Actions + Docker Hub. Despliegue automatizado en entornos staging. <br> <span style="color:#7C3AED;">⏳ Contenido en desarrollo</span></p>
+          <div class="project-footer">
+            <button class="btn-outline js-placeholder-btn">Ver placeholder 🔮</button>
+          </div>
+        </div>
+
+        <!-- Card Proyecto 2 -->
+        <div class="project-card" data-project="2">
+          <div class="project-icon">☸️</div>
+          <h3>Orquestación con K8s</h3>
+          <p>Clúster local con kind, despliegue de aplicación demo, configmaps, secrets y autoescalado. <br> <span style="color:#7C3AED;">📌 Próximamente: manifiestos y Helm</span></p>
+          <div class="project-footer">
+            <button class="btn-outline js-placeholder-btn">Ver placeholder 🔮</button>
+          </div>
+        </div>
+
+        <!-- Card Proyecto 3 -->
+        <div class="project-card" data-project="3">
+          <div class="project-icon">🏗️</div>
+          <h3>Infraestructura como Código</h3>
+          <p>Terraform + AWS: VPC, subnets, instancias EC2 y balanceadores. Repositorio con módulos reutilizables. <br> <span style="color:#7C3AED;">🚧 Demo en construcción</span></p>
+          <div class="project-footer">
+            <button class="btn-outline js-placeholder-btn">Ver placeholder 🔮</button>
+          </div>
+        </div>
+      </div>
+      <p style="margin-top: 1rem; text-align: center; font-size: 0.85rem; color: #8b9bcf;">
+        💡 Cada card es un placeholder — próximamente proyectos completos con repositorios y demos interactivas.
+      </p>
+    </section>
+
+    <!-- Footer con GitHub -->
+    <footer>
+      <p>
+        🧑‍💻 Visita mi código y sigue mi aprendizaje en <strong>GitHub</strong> → 
+        <a href="https://github.com/D43-Dalus" target="_blank" rel="noopener noreferrer">github.com/D43-Dalus</a>
+      </p>
+      <p style="margin-top: 0.8rem; font-size: 0.8rem;">Adán Contreras · DevOps en formación · Bootcamp 2025</p>
+    </footer>
+  </div>
+
+  <script>
+    (function() {
+      // Pequeño script para mostrar interacción con placeholders (proyectos vacíos)
+      // Esto cumple con la funcionalidad de JS y refuerza que son placeholders temporales.
+      
+      // Esperar a que el DOM esté completamente cargado
+      document.addEventListener('DOMContentLoaded', () => {
+        // Seleccionar todos los botones dentro de las tarjetas de proyecto
+        const buttons = document.querySelectorAll('.js-placeholder-btn');
+        
+        // Mensajes personalizados según el proyecto (toque adicional)
+        const messages = {
+          1: '🔧 Proyecto "Pipeline CI/CD" — placeholder en construcción. Muy pronto tendrás el código fuente y la arquitectura detallada.',
+          2: '📦 Proyecto "Orquestación con K8s" — es un placeholder conceptual. Próximamente añadiré ejemplos reales con despliegue en cluster.',
+          3: '🏗️ Proyecto "Infraestructura como Código" — placeholder temporal. En las próximas semanas publicaré el repo con módulos de Terraform.'
+        };
+        
+        // Función para mostrar alert personalizada según la tarjeta padre
+        const showPlaceholderMessage = (buttonElement) => {
+          const card = buttonElement.closest('.project-card');
+          if (card) {
+            const projectId = card.getAttribute('data-project');
+            let message = '✨ Este proyecto es un placeholder. Actualmente estoy desarrollando el contenido real. ¡Muy pronto estará disponible!';
+            if (projectId && messages[projectId]) {
+              message = messages[projectId];
+            }
+            alert(message);
+          } else {
+            alert('🚧 Proyecto en fase de planificación. Contenido real próximamente.');
+          }
+        };
+        
+        // Asignar evento click a cada botón
+        buttons.forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            showPlaceholderMessage(btn);
+          });
+        });
+        
+        // También podemos agregar un efecto de consola amigable para desarrolladores
+        console.log('🔥 Portafolio de Adán Contreras cargado | Modo placeholder proyectos activo');
+        
+        // Opcional: efecto sutil de clic en las cards (solo para mejorar experiencia)
+        // pero sin interferir con botones (no obligatorio)
+        const cards = document.querySelectorAll('.project-card');
+        cards.forEach(card => {
+          card.addEventListener('click', (e) => {
+            // Evita que si se hizo clic directamente en el botón se duplique el evento
+            if (e.target.classList && e.target.classList.contains('js-placeholder-btn')) return;
+            // Mostrar mensaje si hacen clic en cualquier parte de la card (además del botón)
+            // No es invasivo y refuerza que son placeholders
+            const projectTitle = card.querySelector('h3')?.innerText || 'este proyecto';
+            alert(`🔍 "${projectTitle}" es un placeholder. \nPróximamente agregaré la documentación y el repositorio. ¡Seguí mi progreso en GitHub!`);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
